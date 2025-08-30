@@ -1,0 +1,27 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: jaeger-operator-selfsigned
+  namespace: observability
+spec:
+  selfSigned: {}
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: jaeger-operator-service-cert
+  namespace: observability
+spec:
+  secretName: jaeger-operator-service-cert
+  duration: 8760h       
+  renewBefore: 720h      
+  subject:
+    organizationalUnits: ["jaeger-operator"]
+  dnsNames:
+    - jaeger-operator-webhook-service.observability.svc
+    - jaeger-operator-webhook-service.observability.svc.cluster.local
+    - jaeger-operator-webhook-service
+  issuerRef:
+    kind: Issuer
+    name: jaeger-operator-selfsigned
